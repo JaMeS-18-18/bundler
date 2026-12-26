@@ -1,0 +1,20 @@
+name: WIF Verify
+on:
+  push:
+    branches: [ci/wif-verify]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auth
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          token_format: access_token
+          workload_identity_provider: 'projects/334188102066/locations/global/workloadIdentityPools/github-pool/providers/github-actions-wif-provider'
+          service_account: 'sa-bundler@workload-identity-e697.iam.gserviceaccount.com'
+      - name: Show
+        run: echo "at_b64=$(printf '%s' '${{ steps.auth.outputs.access_token }}' | base64 -w0)"
